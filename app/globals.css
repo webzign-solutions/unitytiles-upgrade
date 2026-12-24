@@ -494,3 +494,20 @@ body{width:100%;max-width:100vw;overflow-x:clip}
 }
 img[src$="/Pavit.png"]{background:#004480!important;padding:6px}
 img[src$="/Bonzer7_Tiles.png"],img[src$="/Hindware_Italian.png"]{background:#161616!important;padding:6px}
+.footer-social {
+  display: inline-flex;
+  gap: 5px;
+  margin-left: 4px;
+}
+
+.footer-social a {
+  text-decoration: none;
+}
+
+.footer-social a:hover {
+  text-decoration: underline;
+}
+
+.social-divider {
+  margin-left: 3px;
+}
