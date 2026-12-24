@@ -26,29 +26,40 @@ export default function Footer() {
             </a>
           ))}
         </nav>
-
-        <div className="soc">
-          <a
-            href="https://www.instagram.com/unitytiles?evlk=OWpteWx3b3hrYW5w"
-            aria-label="Instagram"
-          >
-            ◎
-          </a>
-
-          <a
-            href="https://www.facebook.com/share/1A5Ez54uJF/"
-            aria-label="Facebook"
-          >
-            f
-          </a>
-        </div>
       </div>
 
       <p className="credit">
-        © {new Date().getFullYear()} Unity Tiles. All rights reserved. | Designed by{' '}
-        <a href="https://webdesignthrissur.com/">
+        © {new Date().getFullYear()} Unity Tiles. All rights reserved.
+        {' | '}Designed by{' '}
+        <a
+          href="https://webdesignthrissur.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           WebZIGN Solutions
         </a>
+
+        <span className="social-divider"> | </span>
+
+        <span className="footer-social">
+          <a
+            href="https://www.facebook.com/share/1A5Ez54uJF/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+          >
+            Facebook
+          </a>
+          {' | '}
+          <a
+            href="https://www.instagram.com/unitytiles?evlk=OWpteWx3b3hrYW5w"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            Instagram
+          </a>
+        </span>
       </p>
     </footer>
   );
