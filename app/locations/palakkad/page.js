@@ -1,17 +1,30 @@
+
 import fs from 'fs';
 import path from 'path';
-import Contact from '../../../components/Contact';
-import '../../contact/contact.css';
+import BranchLanding from '../../../components/BranchLanding';
 
 export const dynamic = 'force-dynamic';
+
 export const metadata = {
-  title: 'Tiles & Sanitaryware in Palakkad | Unity Tiles',
-  description: 'Tiles and sanitaryware for Palakkad homes. Visit our Alathur showroom at Erimayur, or call or WhatsApp us.',
-  keywords: ['tiles showroom in Alathur', 'tiles shop in Alathur', 'tiles showroom in Palakkad', 'tile showroom Palakkad', 'tiles shop near me', 'tiles showroom near me'],
-  alternates: { canonical: '/locations/palakkad' }
+  title: 'Tiles and Sanitaryware in Palakkad | Unity Tiles',
+  description:
+    'Visit Unity Tiles at Erimayur, Alathur, Palakkad. Explore wall tiles, floor tiles, bathroom tiles, adhesives, CP fittings and sanitaryware.',
+  keywords: [
+    'tiles showroom in Palakkad',
+    'tile showroom Palakkad',
+    'tiles shop in Alathur',
+    'tiles showroom in Alathur',
+    'tiles in Erimayur',
+    'sanitaryware in Palakkad'
+  ],
+  alternates: {
+    canonical: '/locations/palakkad'
+  }
 };
 
 export default function Page() {
-  const d = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data/site.json'), 'utf8'));
-  return <Contact d={d} branch={1} />;
+  const filePath = path.join(process.cwd(), 'data', 'site.json');
+  const d = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+
+  return <BranchLanding d={d} branch="palakkad" />;
 }
