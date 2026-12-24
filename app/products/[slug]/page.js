@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import ProductCategory from '@/components/ProductCategory';
 import { SITE_URL } from '@/lib/site';
 import { getSite } from '@/lib/content';
-import './product-category.css';
+import './category.css';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
