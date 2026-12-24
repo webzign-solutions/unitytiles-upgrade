@@ -174,7 +174,7 @@ export default function Contact({ d, branch }) {
             {single ? (
               <>
                 <span>/</span>
-                <a href="/branches">Branches</a>
+                Branches
                 <span>/</span>
                 {branch === 0 ? 'Thrissur' : 'Palakkad'}
               </>
