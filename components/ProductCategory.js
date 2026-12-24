@@ -1,4 +1,4 @@
-
+```jsx
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
@@ -79,15 +79,16 @@ function ProductSpecifications({ item }) {
 /* BUYING ADVICE */
 
 function BuyingAdvice({ advice, title }) {
-  if (!Array.isArray(advice) || advice.length === 0) {
-    return null;
-  }
+  const points = Array.isArray(advice)
+    ? advice.filter(
+        (point) => typeof point === 'string' && point.trim()
+      )
+    : [];
+
+  if (!points.length) return null;
 
   return (
-    <section
-      className="pc-guide"
-      id="buying-advice"
-    >
+    <section className="pc-guide" id="buying-advice">
       <Reveal>
         <span className="pr-bar" />
 
@@ -102,7 +103,7 @@ function BuyingAdvice({ advice, title }) {
         </p>
 
         <ul className="pc-advice-list">
-          {advice.map((point, index) => (
+          {points.map((point, index) => (
             <li key={index}>{point}</li>
           ))}
         </ul>
@@ -114,9 +115,21 @@ function BuyingAdvice({ advice, title }) {
 /* FREQUENTLY ASKED QUESTIONS */
 
 function FAQSection({ faqs, title }) {
-  if (!Array.isArray(faqs) || faqs.length === 0) {
-    return null;
-  }
+  const validFaqs = Array.isArray(faqs)
+    ? faqs.filter((faq) => {
+        const question = faq.q || faq.question;
+        const answer = faq.a || faq.answer;
+
+        return (
+          typeof question === 'string' &&
+          question.trim() &&
+          typeof answer === 'string' &&
+          answer.trim()
+        );
+      }).slice(0, 5)
+    : [];
+
+  if (!validFaqs.length) return null;
 
   return (
     <section className="pc-faq">
@@ -133,22 +146,15 @@ function FAQSection({ faqs, title }) {
         </p>
 
         <div className="pc-faq-list">
-          {faqs.slice(0, 5).map((faq, index) => {
-            const question = faq.q || faq.question;
-            const answer = faq.a || faq.answer;
-
-            if (!question || !answer) return null;
-
-            return (
-              <details
-                className="pc-faq-item"
-                key={question}
-              >
-                <summary>{question}</summary>
-                <p>{answer}</p>
-              </details>
-            );
-          })}
+          {validFaqs.map((faq, index) => (
+            <details
+              className="pc-faq-item"
+              key={faq.q || faq.question || index}
+            >
+              <summary>{faq.q || faq.question}</summary>
+              <p>{faq.a || faq.answer}</p>
+            </details>
+          ))}
         </div>
       </Reveal>
     </section>
@@ -400,3 +406,4 @@ export default function ProductCategory({
     </>
   );
 }
+```
