@@ -5,8 +5,6 @@ import { useEffect, useRef, useState } from 'react';
 import Header from './Header';
 import Footer from './Footer';
 
-const SLUGS = ['kodakara', 'erimayur'];
-
 function R({ className = '', delay = 0, children }) {
   const r = useRef(null);
   const [v, setV] = useState(false);
@@ -223,7 +221,11 @@ export default function Contact({ d, branch }) {
           {d.showrooms.slice(0, 2).map((x, k) => (
             <a
               key={x.name}
-              href={'/contact/' + SLUGS[k]}
+              href={
+                k === 0
+                  ? '/locations/thrissur'
+                  : '/locations/palakkad'
+              }
               className={'ct-shop s' + k}
             >
               <h2 className="serif">
@@ -467,7 +469,11 @@ export default function Contact({ d, branch }) {
           {single && (
             <a
               className="ct-other"
-              href={'/contact/' + SLUGS[1 - branch]}
+              href={
+                branch === 0
+                  ? '/locations/palakkad'
+                  : '/locations/thrissur'
+              }
             >
               See our {d.showrooms[1 - branch]?.name} showroom
             </a>
