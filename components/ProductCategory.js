@@ -1,6 +1,8 @@
+
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import Header from './Header';
 import Footer from './Footer';
 
@@ -38,7 +40,65 @@ function Reveal({ delay = 0, children }) {
   );
 }
 
-export default function ProductCategory({ d, cat, seo, others }) {
+function formatValues(value) {
+  if (Array.isArray(value)) {
+    return value.filter(Boolean).join(', ');
+  }
+
+  if (typeof value === 'string' || typeof value === 'number') {
+    return String(value);
+  }
+
+  return '';
+}
+
+function ProductSpecifications({ item }) {
+  const specifications = [
+    ['Size', formatValues(item.sizes || item.size)],
+    ['Finish', formatValues(item.finishes || item.finish)],
+    ['Brand', formatValues(item.brands || item.brand)],
+  ].filter(([, value]) => value);
+
+  if (!specifications.length) return null;
+
+  return (
+    <div className="pc-specs">
+      {specifications.map(([label, value]) => (
+        <p key={label}>
+          <strong>{label}:</strong> {value}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+function FAQSection({ faqs, title }) {
+  if (!Array.isArray(faqs) || faqs.length === 0) return null;
+
+  return (
+    <section className="pc-faq">
+      <Reveal>
+        <h2 className="serif">Frequently Asked Questions</h2>
+
+        <p>
+          Common questions about {title}. Contact our showroom team
+          if you need product-specific information.
+        </p>
+
+        <div className="pc-faq-list">
+          {faqs.slice(0, 5).map((faq, index) => (
+            <details className="pc-faq-item" key={faq.question || index}>
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+export default function ProductCategory({ d, cat, seo, others = [] }) {
   const items = cat.items || [];
 
   const whatsappNumber = String(d.whatsapp || d.phone || '')
@@ -53,19 +113,38 @@ export default function ProductCategory({ d, cat, seo, others }) {
   const phoneNumber = String(d.tel || d.phone || '')
     .replace(/[^\d+]/g, '');
 
+  const branches = [
+    {
+      name: 'Kodakara showroom',
+      location: 'Thrissur',
+      url: '/locations/thrissur',
+    },
+    {
+      name: 'Erimayur showroom',
+      location: 'Palakkad',
+      url: '/locations/palakkad',
+    },
+  ];
+
   return (
     <>
       <Header d={d} active="Products" />
 
       {/* HERO */}
       <section className="pr-hero pc-hero">
-        <img className="pc-bg" src={cat.image} alt={seo.h1} />
+        {cat.image && (
+          <img
+            className="pc-bg"
+            src={cat.image}
+            alt={seo.h1}
+          />
+        )}
 
         <div className="pr-hcopy">
           <p className="pr-crumb">
-            <a href="/">Home</a>
+            <Link href="/">Home</Link>
             <span>/</span>
-            <a href="/products">Products</a>
+            <Link href="/products">Products</Link>
             <span>/</span>
             {seo.h1}
           </p>
@@ -113,18 +192,30 @@ export default function ProductCategory({ d, cat, seo, others }) {
           <Reveal key={item.name} delay={(index % 4) * 90}>
             <article className="pc-card">
               <div className="pc-img">
-                <img
-                  className="img"
-                  src={item.image || cat.image}
-                  alt={item.name}
-                  loading="lazy"
-                />
+                {item.image ? (
+                  <img
+                    className="img"
+                    src={item.image}
+                    alt={item.name}
+                    loading="lazy"
+                  />
+                ) : (
+                  <div
+                    className="pc-no-image"
+                    role="img"
+                    aria-label={'Image not available for ' + item.name}
+                  >
+                    Product image unavailable
+                  </div>
+                )}
               </div>
 
               <div className="pc-body">
                 <h2 className="serif">{item.name}</h2>
 
                 {item.text && <p>{item.text}</p>}
+
+                <ProductSpecifications item={item} />
 
                 <a
                   href={whatsappLink(
@@ -141,6 +232,27 @@ export default function ProductCategory({ d, cat, seo, others }) {
         ))}
       </section>
 
+      {/* BUYING GUIDE */}
+      {seo.guideUrl && (
+        <section className="pc-guide">
+          <Reveal>
+            <h2 className="serif">Buying Guide</h2>
+
+            <p>
+              Read our guide to understand the factors to consider
+              before choosing {seo.h1.toLowerCase()}.
+            </p>
+
+            <Link className="btn ghost dark" href={seo.guideUrl}>
+              Read Buying Guide →
+            </Link>
+          </Reveal>
+        </section>
+      )}
+
+      {/* FAQ */}
+      <FAQSection faqs={seo.faqs} title={seo.h1} />
+
       {/* RELATED CATEGORIES */}
       <section className="pc-more">
         <Reveal>
@@ -148,12 +260,15 @@ export default function ProductCategory({ d, cat, seo, others }) {
 
           <div className="pc-links">
             {others.map((other) => (
-              <a key={other.slug} href={'/products/' + other.slug}>
+              <Link
+                key={other.slug}
+                href={'/products/' + other.slug}
+              >
                 {other.t}
-              </a>
+              </Link>
             ))}
 
-            <a href="/products">All Products</a>
+            <Link href="/products">All Products</Link>
           </div>
         </Reveal>
       </section>
@@ -169,6 +284,16 @@ export default function ProductCategory({ d, cat, seo, others }) {
               and Erimayur (Palakkad).
             </p>
 
+            <div className="pc-branches">
+              {branches.map((branch) => (
+                <p key={branch.url}>
+                  <Link href={branch.url}>
+                    {branch.name} – {branch.location} →
+                  </Link>
+                </p>
+              ))}
+            </div>
+
             <div className="btns">
               <a className="btn maroon" href={'tel:' + phoneNumber}>
                 Call {d.phone}
@@ -183,12 +308,6 @@ export default function ProductCategory({ d, cat, seo, others }) {
                 Enquire on WhatsApp
               </a>
             </div>
-
-            <p className="pc-branches">
-              <a href="/locations/thrissur">Kodakara showroom</a>
-              {' · '}
-              <a href="/locations/palakkad">Erimayur showroom</a>
-            </p>
           </div>
         </Reveal>
       </section>
