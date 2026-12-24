@@ -28,20 +28,25 @@ export default function Footer() {
         </nav>
 
         <div className="soc">
-          <a href="#" aria-label="Instagram">◎</a>
-          <a href="#" aria-label="Facebook">f</a>
-          <a href="#" aria-label="YouTube">▶</a>
-          <a href="#" aria-label="LinkedIn">in</a>
+          <a
+            href="https://www.instagram.com/unitytiles?evlk=OWpteWx3b3hrYW5w"
+            aria-label="Instagram"
+          >
+            ◎
+          </a>
+
+          <a
+            href="https://www.facebook.com/share/1A5Ez54uJF/"
+            aria-label="Facebook"
+          >
+            f
+          </a>
         </div>
       </div>
 
       <p className="credit">
         © {new Date().getFullYear()} Unity Tiles. All rights reserved. | Designed by{' '}
-        <a
-          href="https://webdesignthrissur.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href="https://webdesignthrissur.com/">
           WebZIGN Solutions
         </a>
       </p>
