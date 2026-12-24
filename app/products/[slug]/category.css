@@ -104,3 +104,29 @@
     padding: 48px 6%;
   }
 }
+/* ===== Product cards (component now uses h2) ===== */
+.pc-body h2{font-size:19px;color:var(--g)}
+.pc-specs{margin:6px 0 2px;font-size:13px;color:var(--mut)}
+.pc-specs p{margin:2px 0;flex:none}
+.pc-no-image{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#f1ece6;color:#777;font-size:14px}
+
+/* ===== Buying guide ===== */
+.pc-guide{background:#f7f5f0;padding:75px 7%}
+.pc-guide>.rv{max-width:1100px;margin:0 auto}
+.pc-guide h2{font-size:clamp(26px,3vw,36px);color:var(--g);margin-bottom:12px}
+.pc-guide>.rv>p{color:var(--mut);font-size:15px;line-height:1.8;max-width:680px;margin:0 0 26px}
+.pc-advice-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;counter-reset:adv}
+.pc-advice-list li{position:relative;counter-increment:adv;padding:22px 22px 22px 68px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 22px rgba(15,61,56,.06);color:var(--g);font-size:15px;line-height:1.7;transition:transform .3s,box-shadow .3s}
+.pc-advice-list li::before{content:counter(adv);position:absolute;left:20px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--m);color:#fff;font:700 15px 'Playfair Display',serif;display:grid;place-items:center}
+.pc-advice-list li:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(15,61,56,.14)}
+
+/* ===== FAQ container ===== */
+.pc-faq>.rv{max-width:1100px;margin:0 auto}
+.pc-faq h2{font-size:clamp(26px,3vw,36px);color:var(--g)}
+.pc-faq>.rv>p{color:var(--mut);font-size:15px;line-height:1.8;max-width:680px}
+
+/* ===== Red bar under headings (products.css hides it) ===== */
+.pc-guide .pr-bar,.pc-faq .pr-bar{transform:none!important}
+.pc-more .pr-bar{transform:none!important;margin:0 auto 18px}
+
+@media(max-width:600px){.pc-guide{padding:48px 6%}}
