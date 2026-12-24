@@ -1,0 +1,360 @@
+
+.branch-page {
+  --branch-green: #0f3d38;
+  --branch-maroon: #7a1420;
+  --branch-gold: #e8c9a0;
+  --branch-cream: #f7f5f0;
+  color: #26312f;
+}
+
+.branch-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 6% 125px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(232,201,160,.16), transparent 32%),
+    linear-gradient(115deg, #0f3d38 0%, #174e47 65%, #245c52 100%);
+}
+
+.branch-hero::after {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  right: -100px;
+  bottom: -210px;
+  border: 1px solid rgba(232,201,160,.35);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(232,201,160,.04),
+    0 0 0 75px rgba(232,201,160,.035);
+}
+
+.branch-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.branch-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 38px;
+  color: rgba(255,255,255,.78);
+  font-size: 13px;
+}
+
+.branch-breadcrumb a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.branch-breadcrumb a:hover {
+  color: var(--branch-gold);
+}
+
+.branch-eyebrow {
+  color: var(--branch-maroon);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  margin-bottom: 14px;
+}
+
+.branch-hero .branch-eyebrow {
+  color: var(--branch-gold);
+}
+
+.branch-hero h1 {
+  max-width: 850px;
+  color: #fff;
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1.08;
+  margin: 0 0 22px;
+}
+
+.branch-intro {
+  max-width: 680px;
+  color: rgba(255,255,255,.86);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.branch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.branch-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .25s ease;
+}
+
+.branch-btn-light {
+  background: var(--branch-gold);
+  color: var(--branch-green);
+}
+
+.branch-btn-outline {
+  border: 1px solid rgba(255,255,255,.65);
+  color: #fff;
+}
+
+.branch-btn:hover {
+  transform: translateY(-3px);
+}
+
+.branch-section {
+  width: min(1160px, 88%);
+  margin: 0 auto;
+  padding: 78px 0;
+}
+
+.branch-section-heading {
+  max-width: 720px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.branch-section-heading h2 {
+  color: var(--branch-green);
+  font-size: clamp(29px, 4vw, 42px);
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
+
+.branch-section-heading > p:last-child {
+  color: #68736f;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.branch-location-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.branch-address-card {
+  padding: 34px;
+  border-radius: 22px;
+  background: var(--branch-cream);
+  border: 1px solid #e8e5dc;
+}
+
+.branch-address-card h3 {
+  color: var(--branch-green);
+  font-size: 23px;
+  margin: 0 0 18px;
+}
+
+.branch-address-card > p {
+  color: #58635f;
+  line-height: 1.8;
+}
+
+.branch-detail-links {
+  display: grid;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.branch-detail-links a {
+  color: var(--branch-green);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.branch-detail-links a:hover {
+  color: var(--branch-maroon);
+  text-decoration: underline;
+}
+
+.branch-address-card .branch-note {
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid #dedbd2;
+  font-size: 13px;
+}
+
+.branch-map {
+  min-height: 390px;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 14px 36px rgba(15,61,56,.12);
+  background: #eee;
+}
+
+.branch-map iframe {
+  display: block;
+  width: 100%;
+  height: 350px;
+  border: 0;
+}
+
+.branch-map > a {
+  display: block;
+  padding: 14px 20px;
+  color: var(--branch-green);
+  background: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.branch-products {
+  padding-top: 55px;
+}
+
+.branch-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.branch-product-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 20px;
+  border: 1px solid #e6e7e2;
+  border-radius: 15px;
+  color: var(--branch-green);
+  background: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .25s ease;
+}
+
+.branch-product-link:hover {
+  transform: translateY(-4px);
+  border-color: var(--branch-green);
+  box-shadow: 0 12px 28px rgba(15,61,56,.09);
+}
+
+.branch-product-link span:last-child {
+  color: var(--branch-maroon);
+  font-size: 20px;
+}
+
+.branch-faq {
+  padding-top: 35px;
+}
+
+.branch-faq-list {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.branch-faq-list details {
+  margin-bottom: 12px;
+  padding: 20px 22px;
+  border: 1px solid #e6e7e2;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.branch-faq-list summary {
+  color: var(--branch-green);
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.branch-faq-list details p {
+  margin: 14px 0 0;
+  color: #68736f;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.branch-other {
+  padding: 35px 6%;
+  text-align: center;
+  background: var(--branch-cream);
+}
+
+.branch-other p {
+  margin: 0 0 10px;
+  color: #68736f;
+}
+
+.branch-other a {
+  color: var(--branch-maroon);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 850px) {
+  .branch-location-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .branch-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .branch-hero {
+    padding: 75px 6% 95px;
+  }
+
+  .branch-breadcrumb {
+    margin-bottom: 28px;
+  }
+
+  .branch-intro {
+    font-size: 14px;
+  }
+
+  .branch-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .branch-btn {
+    width: 100%;
+  }
+
+  .branch-section {
+    width: 90%;
+    padding: 55px 0;
+  }
+
+  .branch-address-card {
+    padding: 25px 22px;
+  }
+
+  .branch-map {
+    min-height: 320px;
+  }
+
+  .branch-map iframe {
+    height: 280px;
+  }
+
+  .branch-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .branch-product-link {
+    min-height: 65px;
+  }
+}
