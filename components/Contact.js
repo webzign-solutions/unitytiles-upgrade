@@ -170,8 +170,20 @@ export default function Contact({ d, branch }) {
         <div className="ct-hcopy">
           <p className="ct-crumb">
             <a href="/">Home</a>
-            <span>/</span>
-            Contact
+
+            {single ? (
+              <>
+                <span>/</span>
+                <a href="/branches">Branches</a>
+                <span>/</span>
+                {branch === 0 ? 'Thrissur' : 'Palakkad'}
+              </>
+            ) : (
+              <>
+                <span>/</span>
+                Contact
+              </>
+            )}
           </p>
 
           <h1 className="serif">
