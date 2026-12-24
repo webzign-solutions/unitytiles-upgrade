@@ -12,6 +12,7 @@ export const NAV = [
   ['Brands', '/brands'],
   ['Projects', '/projects'],
   ['Gallery', '/gallery'],
+  ['Blog', '/blog'],
   ['Contact', '/contact']
 ];
 
