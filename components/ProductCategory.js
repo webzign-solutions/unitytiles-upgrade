@@ -42,7 +42,9 @@ function Reveal({ delay = 0, children }) {
 
 function formatValues(value) {
   if (Array.isArray(value)) {
-    return value.filter(Boolean).join(', ');
+    return value
+      .filter((item) => item !== null && item !== undefined && item !== '')
+      .join(', ');
   }
 
   if (typeof value === 'string' || typeof value === 'number') {
@@ -51,6 +53,8 @@ function formatValues(value) {
 
   return '';
 }
+
+/* PRODUCT SPECIFICATIONS */
 
 function ProductSpecifications({ item }) {
   const specifications = [
@@ -72,34 +76,94 @@ function ProductSpecifications({ item }) {
   );
 }
 
+/* BUYING ADVICE */
+
+function BuyingAdvice({ advice, title }) {
+  if (!Array.isArray(advice) || advice.length === 0) {
+    return null;
+  }
+
+  return (
+    <section
+      className="pc-guide"
+      id="buying-advice"
+    >
+      <Reveal>
+        <span className="pr-bar" />
+
+        <h2 className="serif">
+          Buying Guide for {title}
+        </h2>
+
+        <p>
+          Consider these points before selecting your products.
+          Contact our showroom team if you need product-specific
+          information.
+        </p>
+
+        <ul className="pc-advice-list">
+          {advice.map((point, index) => (
+            <li key={index}>{point}</li>
+          ))}
+        </ul>
+      </Reveal>
+    </section>
+  );
+}
+
+/* FREQUENTLY ASKED QUESTIONS */
+
 function FAQSection({ faqs, title }) {
-  if (!Array.isArray(faqs) || faqs.length === 0) return null;
+  if (!Array.isArray(faqs) || faqs.length === 0) {
+    return null;
+  }
 
   return (
     <section className="pc-faq">
       <Reveal>
-        <h2 className="serif">Frequently Asked Questions</h2>
+        <span className="pr-bar" />
+
+        <h2 className="serif">
+          Frequently Asked Questions
+        </h2>
 
         <p>
-          Common questions about {title}. Contact our showroom team
-          if you need product-specific information.
+          Common questions about {title}. Contact our showroom
+          team if you need product-specific information.
         </p>
 
         <div className="pc-faq-list">
-          {faqs.slice(0, 5).map((faq, index) => (
-            <details className="pc-faq-item" key={faq.question || index}>
-              <summary>{faq.question}</summary>
-              <p>{faq.answer}</p>
-            </details>
-          ))}
+          {faqs.slice(0, 5).map((faq, index) => {
+            const question = faq.q || faq.question;
+            const answer = faq.a || faq.answer;
+
+            if (!question || !answer) return null;
+
+            return (
+              <details
+                className="pc-faq-item"
+                key={question}
+              >
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
+            );
+          })}
         </div>
       </Reveal>
     </section>
   );
 }
 
-export default function ProductCategory({ d, cat, seo, others = [] }) {
-  const items = cat.items || [];
+/* MAIN PRODUCT CATEGORY PAGE */
+
+export default function ProductCategory({
+  d,
+  cat,
+  seo,
+  others = [],
+}) {
+  const items = Array.isArray(cat.items) ? cat.items : [];
 
   const whatsappNumber = String(d.whatsapp || d.phone || '')
     .replace(/\D/g, '');
@@ -153,14 +217,20 @@ export default function ProductCategory({ d, cat, seo, others = [] }) {
             {seo.h1.split(' ').map((word, index) => (
               <span className="pr-w" key={index}>
                 {index > 0 && ' '}
-                <span style={{ animationDelay: index * 110 + 'ms' }}>
+                <span
+                  style={{
+                    animationDelay: index * 110 + 'ms',
+                  }}
+                >
                   {word}
                 </span>
               </span>
             ))}
           </h1>
 
-          {cat.s && <p className="pr-sub">{cat.s}</p>}
+          {cat.s && (
+            <p className="pr-sub">{cat.s}</p>
+          )}
 
           <a
             className="btn maroon"
@@ -174,7 +244,7 @@ export default function ProductCategory({ d, cat, seo, others = [] }) {
       </section>
 
       {/* INTRODUCTION */}
-      {(seo.intro || []).length > 0 && (
+      {Array.isArray(seo.intro) && seo.intro.length > 0 && (
         <section className="pc-intro">
           <Reveal>
             <span className="pr-bar" />
@@ -187,23 +257,31 @@ export default function ProductCategory({ d, cat, seo, others = [] }) {
       )}
 
       {/* PRODUCT ITEMS */}
-      <section className="pc-grid" aria-label={seo.h1 + ' range'}>
+      <section
+        className="pc-grid"
+        aria-label={seo.h1 + ' range'}
+      >
         {items.map((item, index) => (
-          <Reveal key={item.name} delay={(index % 4) * 90}>
+          <Reveal
+            key={item.id || item.name || index}
+            delay={(index % 4) * 90}
+          >
             <article className="pc-card">
               <div className="pc-img">
                 {item.image ? (
                   <img
                     className="img"
                     src={item.image}
-                    alt={item.name}
+                    alt={item.name || seo.h1}
                     loading="lazy"
                   />
                 ) : (
                   <div
                     className="pc-no-image"
                     role="img"
-                    aria-label={'Image not available for ' + item.name}
+                    aria-label={
+                      'Image not available for ' + (item.name || seo.h1)
+                    }
                   >
                     Product image unavailable
                   </div>
@@ -211,7 +289,9 @@ export default function ProductCategory({ d, cat, seo, others = [] }) {
               </div>
 
               <div className="pc-body">
-                <h2 className="serif">{item.name}</h2>
+                <h2 className="serif">
+                  {item.name}
+                </h2>
 
                 {item.text && <p>{item.text}</p>}
 
@@ -232,31 +312,26 @@ export default function ProductCategory({ d, cat, seo, others = [] }) {
         ))}
       </section>
 
-      {/* BUYING GUIDE */}
-      {seo.guideUrl && (
-        <section className="pc-guide">
-          <Reveal>
-            <h2 className="serif">Buying Guide</h2>
-
-            <p>
-              Read our guide to understand the factors to consider
-              before choosing {seo.h1.toLowerCase()}.
-            </p>
-
-            <Link className="btn ghost dark" href={seo.guideUrl}>
-              Read Buying Guide →
-            </Link>
-          </Reveal>
-        </section>
-      )}
+      {/* BUYING ADVICE */}
+      <BuyingAdvice
+        advice={seo.buyingAdvice}
+        title={seo.h1}
+      />
 
       {/* FAQ */}
-      <FAQSection faqs={seo.faqs} title={seo.h1} />
+      <FAQSection
+        faqs={seo.faqs}
+        title={seo.h1}
+      />
 
       {/* RELATED CATEGORIES */}
       <section className="pc-more">
         <Reveal>
-          <h2 className="serif">Explore More Products</h2>
+          <span className="pr-bar" />
+
+          <h2 className="serif">
+            Explore More Products
+          </h2>
 
           <div className="pc-links">
             {others.map((other) => (
@@ -268,7 +343,9 @@ export default function ProductCategory({ d, cat, seo, others = [] }) {
               </Link>
             ))}
 
-            <Link href="/products">All Products</Link>
+            <Link href="/products">
+              All Products
+            </Link>
           </div>
         </Reveal>
       </section>
@@ -277,11 +354,13 @@ export default function ProductCategory({ d, cat, seo, others = [] }) {
       <section className="pr-cta">
         <Reveal>
           <div className="wrap">
-            <h2 className="serif">See {seo.h1} in Person</h2>
+            <h2 className="serif">
+              See {seo.h1} in Person
+            </h2>
 
             <p>
-              Visit our display showrooms in Kodakara (Thrissur)
-              and Erimayur (Palakkad).
+              Visit our display showrooms in Kodakara
+              (Thrissur) and Erimayur (Palakkad).
             </p>
 
             <div className="pc-branches">
@@ -295,9 +374,14 @@ export default function ProductCategory({ d, cat, seo, others = [] }) {
             </div>
 
             <div className="btns">
-              <a className="btn maroon" href={'tel:' + phoneNumber}>
-                Call {d.phone}
-              </a>
+              {phoneNumber && (
+                <a
+                  className="btn maroon"
+                  href={'tel:' + phoneNumber}
+                >
+                  Call {d.phone || d.tel}
+                </a>
+              )}
 
               <a
                 className="btn ghost"
