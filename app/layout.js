@@ -4,7 +4,7 @@ import { SITE_URL } from '../lib/site';
 
 const url = SITE_URL;
 
-// Homepage SEO metadata - PDF Appendix A
+// Default SEO metadata
 const title =
   'Tiles & Sanitaryware Showrooms in Kerala | Unity Tiles';
 
@@ -55,29 +55,6 @@ export const metadata = {
   },
 };
 
-// Homepage structured data - PDF Appendix B1
-const ld = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${url}/#org`,
-      name: 'Unity Tiles',
-      url: `${url}/`,
-      logo: `${url}/images/logo.png`,
-      telephone: '+917907808864',
-    },
-    {
-      '@type': 'WebSite',
-      name: 'Unity Tiles',
-      url: `${url}/`,
-      publisher: {
-        '@id': `${url}/#org`,
-      },
-    },
-  ],
-};
-
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
@@ -94,14 +71,6 @@ export default function RootLayout({ children }) {
         <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
           rel="stylesheet"
-        />
-
-        {/* Homepage JSON-LD Schema */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(ld).replace(/</g, '\\u003c'),
-          }}
         />
       </head>
 
