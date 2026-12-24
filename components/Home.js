@@ -216,31 +216,76 @@ const WI = [
 ========================= */
 
 const RI = [
-  <svg key="r0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+  // Wall Tiles
+  <svg
+    key="r0"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.7"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <rect x="3" y="3" width="7.5" height="7.5" rx="1.6" />
     <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6" />
     <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6" />
     <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6" />
   </svg>,
 
-  <svg key="r1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+  // Floor Tiles
+  <svg
+    key="r1"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.7"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d="M12 3l9 4.5-9 4.5-9-4.5z" />
     <path d="M3 12l9 4.5 9-4.5" />
     <path d="M3 16.5L12 21l9-4.5" />
   </svg>,
 
-  <svg key="r2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+  // Tile Adhesives
+  <svg
+    key="r2"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.7"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" />
     <path d="M4 7.5l8 4.5 8-4.5M12 12v9" />
   </svg>,
 
-  <svg key="r3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+  // CP Fittings
+  <svg
+    key="r3"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.7"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d="M12 3l9 4.5-9 4.5-9-4.5z" />
     <path d="M3 12l9 4.5 9-4.5" />
     <path d="M3 16.5L12 21l9-4.5" />
   </svg>,
 
-  <svg key="r4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+  // Sanitaryware
+  <svg
+    key="r4"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.7"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d="M3 12h18v2a5 5 0 01-5 5H8a5 5 0 01-5-5z" />
     <path d="M6 12V6.5a2.3 2.3 0 014.4-1M6.5 19L5.5 21.5M17.5 19l1 2.5" />
   </svg>
@@ -412,7 +457,12 @@ const Star = () => (
       />
     </g>
 
-    <g fill="none" stroke="#fff" strokeWidth="3.5" strokeLinejoin="round">
+    <g
+      fill="none"
+      stroke="#fff"
+      strokeWidth="3.5"
+      strokeLinejoin="round"
+    >
       <rect x="27" y="27" width="46" height="46" />
       <rect
         x="27"
@@ -455,15 +505,52 @@ const Star = () => (
 ========================= */
 
 const Stones = () => (
-  <svg viewBox="0 0 100 100" aria-hidden className="stones">
-    <rect className="l1" x="30" y="6" width="62" height="62" rx="7" fill="none" stroke="#7a1420" strokeWidth="5" />
+  <svg
+    viewBox="0 0 100 100"
+    aria-hidden
+    className="stones"
+  >
+    <rect
+      className="l1"
+      x="30"
+      y="6"
+      width="62"
+      height="62"
+      rx="7"
+      fill="none"
+      stroke="#7a1420"
+      strokeWidth="5"
+    />
 
-    <rect className="l2" x="21" y="15" width="62" height="62" rx="7" fill="#fff" stroke="#7a1420" strokeWidth="5" />
+    <rect
+      className="l2"
+      x="21"
+      y="15"
+      width="62"
+      height="62"
+      rx="7"
+      fill="#fff"
+      stroke="#7a1420"
+      strokeWidth="5"
+    />
 
     <g className="l3">
-      <rect x="10" y="26" width="62" height="62" rx="7" fill="#7a1420" />
+      <rect
+        x="10"
+        y="26"
+        width="62"
+        height="62"
+        rx="7"
+        fill="#7a1420"
+      />
 
-      <g fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      <g
+        fill="none"
+        stroke="#fff"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <path d="M22 34c4 8 2 14 8 20s2 12 6 20" />
         <path d="M30 54c8-2 14 2 18-4M36 74c6-2 10 0 16-6M22 48c-4 4-6 8-6 14M44 38c4 4 10 4 12 10M52 62c4-2 8 0 10 6" />
       </g>
@@ -475,7 +562,56 @@ const Stones = () => (
    COLLECTION COMPONENT
 ========================= */
 
-function Collection({ c, flip }) {
+const WALL_CSS = `
+.ctext button.btn.maroon{border:0;color:#fff;cursor:pointer;font-family:inherit}
+.mw{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .7s ease,visibility .7s}
+.mw.open{grid-template-rows:1fr;visibility:visible}.mw>div{overflow:hidden;min-height:0}
+.mw-pick{display:flex;flex-wrap:wrap;gap:8px;padding:20px 4px 12px}
+.mw-pick button{width:48px;height:48px;padding:0;border:0;border-radius:6px;overflow:hidden;cursor:pointer}
+.mw-pick button[aria-pressed=true]{outline:3px solid #7b1422;outline-offset:1px}
+.mw-pick img,.mw-wall img{width:100%;height:100%;object-fit:cover;display:block}
+.mw-wall{display:grid;grid-template-columns:repeat(6,1fr);perspective:900px}
+.mw-wall img{aspect-ratio:1;animation:mw-lay .6s both}
+@keyframes mw-lay{from{opacity:0;transform:rotateY(90deg) scale(.8)}}
+@media(prefers-reduced-motion:reduce){.mw,.mw-wall img{transition:none;animation:none}}
+`;
+
+function TileWall({ tiles, label }) {
+  const [open, setOpen] = useState(false);
+  const [cur, setCur] = useState(0);
+  const active = tiles[cur] || tiles[0];
+
+  return (
+    <>
+      <style>{WALL_CSS}</style>
+      <button type="button" className="btn maroon" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? 'Close collection' : label + ' →'}
+      </button>
+
+      <div className={'mw ' + (open ? 'open' : '')}>
+        <div>
+          <div className="mw-pick">
+            {tiles.map((s, k) => (
+              <button type="button" key={k} aria-label={'Tile design ' + (k + 1)} aria-pressed={s === active} onClick={() => setCur(k)}>
+                <img src={s} alt="" />
+              </button>
+            ))}
+          </div>
+
+          {open && (
+            <div className="mw-wall" key={active}>
+              {Array.from({ length: 24 }, (_, i) => (
+                <img key={i} src={active} alt="" style={{ animationDelay: ((i % 6) + Math.floor(i / 6)) * 70 + 'ms' }} />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Collection({ c, flip, expand }) {
   return (
     <section className={'coll ' + (flip ? 'flip' : '')}>
       <Reveal className="ctext">
@@ -495,9 +631,13 @@ function Collection({ c, flip }) {
           ))}
         </div>
 
-        <a href="#contact" className="btn maroon">
-          {c.button} →
-        </a>
+        {expand ? (
+          <TileWall tiles={c.swatches} label={c.button} />
+        ) : (
+          <a href="#contact" className="btn maroon">
+            {c.button} →
+          </a>
+        )}
       </Reveal>
 
       <Reveal className="cmedia" delay={150}>
@@ -548,447 +688,450 @@ export default function Home({ d }) {
     <>
       <Header d={d} active="Home" />
 
-      {/* MAIN LANDMARK FOR ACCESSIBILITY */}
-      <main id="main-content">
+      {/* HERO – Vimeo scroll video */}
 
-        {/* HERO – Vimeo scroll video */}
+      <VimeoHero>
+        <p className="vs-tiny">
+          TILES | ADHESIVES | CP FITTINGS | SANITARYWARE
+        </p>
 
-        <VimeoHero>
-          <p className="vs-tiny">
-            TILES | ADHESIVES | CP FITTINGS | SANITARYWARE
-          </p>
+        <h1 className="serif">
+          <span>Tiles and Sanitaryware</span>{' '}
+          <span className="vs-gold">Showrooms in Kerala</span>
+        </h1>
 
-          <h1 className="serif">
-            <span>Tiles and Sanitaryware</span>{' '}
-            <span className="vs-gold">Showrooms in Kerala</span>
-          </h1>
+        <p className="vs-desc">
+          Explore one of Kodakara’s largest display showrooms for tiles, adhesives,
+          CP fittings and sanitaryware, all from top brands under one roof.
+        </p>
 
-          <p className="vs-desc">
-            Explore one of Kodakara’s largest display showrooms for tiles, adhesives,
-            CP fittings and sanitaryware, all from top brands under one roof.
-          </p>
+        <div className="vs-btns">
+          <a
+            className="btn maroon"
+            href={`https://wa.me/${String(d.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent(
+              'Hi Unity Tiles, I would like to make an enquiry.'
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Enquire Now <span aria-hidden>→</span>
+          </a>
 
-          <div className="vs-btns">
-            <a
-              className="btn maroon"
-              href={`https://wa.me/${String(d.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent(
-                'Hi Unity Tiles, I would like to make an enquiry.'
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Enquire Now <span aria-hidden>→</span>
-            </a>
-
-            <a className="btn ghost" href="/contact">
-              Visit Our Showroom
-            </a>
-          </div>
-        </VimeoHero>
-
-        {/* STATS */}
-
-        <div className="stats">
-          {d.stats.map((s, k) => (
-            <Reveal key={k} delay={k * 100} className="stat">
-              <span className="si">{SI[k]}</span>
-
-              <div>
-                <b>{s.t}</b>
-                <span>{s.s}</span>
-              </div>
-            </Reveal>
-          ))}
+          <a className="btn ghost" href="/contact">
+            Visit Our Showroom
+          </a>
         </div>
+      </VimeoHero>
 
-        {/* PRODUCT RANGE */}
+      {/* STATS */}
 
-        <section id="range" className="wrap">
-          <Reveal className="rhead">
+      <div className="stats">
+        {d.stats.map((s, k) => (
+          <Reveal
+            key={k}
+            delay={k * 100}
+            className="stat"
+          >
+            <span className="si">{SI[k]}</span>
+
             <div>
-              <p className="eyebrow">EXPLORE OUR RANGE</p>
-
-              <h2 className="serif">
-                Everything for Your Space
-              </h2>
-
-              <i className="bar" />
+              <b>{s.t}</b>
+              <span>{s.s}</span>
             </div>
-
-            <p>
-              A complete range of tiles, installation materials,
-              fittings and sanitaryware to build beautiful and
-              long lasting spaces.
-            </p>
           </Reveal>
+        ))}
+      </div>
 
-          <div className="cards">
-            {d.range.map((c, k) => (
-              <Reveal key={k} delay={k * 90}>
-                <a
-                  href={'/products/' + c.t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '')}
-                  className="card"
-                >
-                  <Img src={c.image} alt={c.t} />
+      {/* PRODUCT RANGE */}
 
-                  <div className="cb">
-                    <div className="ct">
-                      <span className="range-icon">
-                        {RI[k % RI.length]}
-                      </span>
-
-                      <h4>{c.t}</h4>
-                    </div>
-
-                    <span>{c.s}</span>
-
-                    <em>→</em>
-                  </div>
-                </a>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        {/* EXCLUSIVE COLLECTIONS */}
-
-        <section className="excl">
-          <Reveal className="center">
-            <p className="eyebrow">EXCLUSIVE COLLECTIONS</p>
+      <section id="range" className="wrap">
+        <Reveal className="rhead">
+          <div>
+            <p className="eyebrow">EXPLORE OUR RANGE</p>
 
             <h2 className="serif">
-              Discover Our Exclusive Tile Collections
+              Everything for Your Space
             </h2>
 
-            <p className="lead">
-              Handpicked Tile Designs That Bring Distinctive
-              Character, Texture And Elegance To Modern Homes
-              And Commercial Spaces.
-            </p>
-          </Reveal>
+            <i className="bar" />
+          </div>
 
-          <Collection c={d.moroccan} />
-        </section>
+          <p>
+            A complete range of tiles, installation materials,
+            fittings and sanitaryware to build beautiful and
+            long lasting spaces.
+          </p>
+        </Reveal>
 
-        {/* TRUST */}
+        <div className="cards">
+          {d.range.map((c, k) => (
+            <Reveal key={k} delay={k * 90}>
+              <a
+                href={'/products/' + c.t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '')}
+                className="card"
+              >
+                <Img src={c.image} alt={c.t} />
 
-        <div className="trust">
-          {d.trust.map((t, k) => (
-            <Reveal key={k} delay={k * 100} className="ti">
-              <span className="tic">{TI[k % 4]}</span>
-              <div>
-                <b>{t.t}</b>
-                <span>{t.s}</span>
-              </div>
+                <div className="cb">
+                  <div className="ct">
+                    <span className="range-icon">
+                      {RI[k % RI.length]}
+                    </span>
+
+                    <h4>{c.t}</h4>
+                  </div>
+
+                  <span>{c.s}</span>
+
+                  <em>→</em>
+                </div>
+              </a>
             </Reveal>
           ))}
         </div>
+      </section>
 
-        {/* NATURAL STONE COLLECTION */}
+      {/* EXCLUSIVE COLLECTIONS */}
 
-        <section className="excl stone">
-          <Collection c={d.stone} flip />
-        </section>
+      <section className="excl">
+        <Reveal className="center">
+          <p className="eyebrow">EXCLUSIVE COLLECTIONS</p>
 
-        {/* ABOUT */}
+          <h2 className="serif">
+            Discover Our Exclusive Tile Collections
+          </h2>
 
-        <section id="about" className="about">
-          <Reveal className="aimg from-l">
-            <Img
-              src={d.about.image}
-              alt="Unity Tiles showroom"
-            />
+          <p className="lead">
+            Handpicked Tile Designs That Bring Distinctive
+            Character, Texture And Elegance To Modern Homes
+            And Commercial Spaces.
+          </p>
+        </Reveal>
+
+        <Collection c={d.moroccan} expand />
+      </section>
+
+      {/* TRUST */}
+
+      <div className="trust">
+        {d.trust.map((t, k) => (
+          <Reveal key={k} delay={k * 100} className="ti">
+            <span className="tic">{TI[k % 4]}</span>
+            <div>
+              <b>{t.t}</b>
+              <span>{t.s}</span>
+            </div>
           </Reveal>
+        ))}
+      </div>
 
-          <Reveal className="atext" delay={150}>
-            <p className="eyebrow">ABOUT UNITY TILES</p>
+      {/* NATURAL STONE COLLECTION */}
 
-            <h2 className="serif">
-              A Trusted Name in
-              <br />
-              Tiles, Bathrooms & More
-            </h2>
+      <section className="excl stone">
+        <Collection expand c={d.stone} flip />
+      </section>
 
-            <p>{d.about.text}</p>
+      {/* ABOUT */}
 
-            <a href="/about" className="btn maroon sm">
-              Know More About Us
-              <span aria-hidden>→</span>
-            </a>
-          </Reveal>
+      <section id="about" className="about">
+        <Reveal className="aimg from-l">
+          <Img
+            src={d.about.image}
+            alt="Unity Tiles showroom"
+          />
+        </Reveal>
 
-          <Reveal className="aimg2 from-r" delay={250}>
-            <Img
-              src={d.about.image2 || '/images/Quality2.png'}
-              alt=""
-            />
-          </Reveal>
-        </section>
+        <Reveal className="atext" delay={150}>
+          <p className="eyebrow">ABOUT UNITY TILES</p>
 
-        {/* TOP BRANDS SLIDER */}
-
-        <section id="brands" className="brands">
-          <div className="bt serif">
-            Top Brands
+          <h2 className="serif">
+            A Trusted Name in
             <br />
-            Under One Roof
-            <i className="bar" />
-          </div>
+            Tiles, Bathrooms & More
+          </h2>
 
-          <button
-            aria-label="Previous"
-            className="barr"
-            onClick={() => bgo(-1)}
+          <p>{d.about.text}</p>
+
+          <a href="/about" className="btn maroon sm">
+            Know More About Us
+            <span aria-hidden>→</span>
+          </a>
+        </Reveal>
+
+        <Reveal className="aimg2 from-r" delay={250}>
+          <Img
+            src={d.about.image2 || '/images/Quality2.png'}
+            alt=""
+          />
+        </Reveal>
+      </section>
+
+      {/* TOP BRANDS SLIDER */}
+
+      <section id="brands" className="brands">
+        <div className="bt serif">
+          Top Brands
+          <br />
+          Under One Roof
+          <i className="bar" />
+        </div>
+
+        <button
+          aria-label="Previous"
+          className="barr"
+          onClick={() => bgo(-1)}
+        >
+          ‹
+        </button>
+
+        <div className="bview">
+          <div
+            className="btrack"
+            style={{
+              transform: `translateX(-${bi * 14.2857}%)`
+            }}
           >
-            ‹
-          </button>
+            {[...d.brands, ...d.brands].map((b, k) => (
+              <div className="brand" key={k}>
+                <Img src={b.logo} alt={b.name} />
+              </div>
+            ))}
+          </div>
+        </div>
 
-          <div className="bview">
+        <button
+          aria-label="Next"
+          className="barr"
+          onClick={() => bgo(1)}
+        >
+          ›
+        </button>
+      </section>
+
+      {/* WHY CHOOSE UNITY TILES */}
+
+      <section className="why">
+        <Reveal className="wh">
+          <h2 className="serif">
+            Why Choose
+            <br />
+            Unity Tiles?
+          </h2>
+
+          <i className="bar" />
+        </Reveal>
+
+        {d.why.map((w, k) => (
+          <Reveal
+            key={k}
+            delay={k * 120}
+            className="wi"
+          >
+            <span className="wc">
+              {WI[k % WI.length]}
+            </span>
+
+            <div>
+              <b>{w.t}</b>
+              <span>{w.s}</span>
+            </div>
+          </Reveal>
+        ))}
+      </section>
+
+      {/* SHOWROOMS AND CUSTOMER VOICES */}
+
+      <section id="contact" className="voices">
+
+        {/* SHOWROOMS */}
+
+        <Reveal className="rooms from-l">
+          <h2 className="serif">Our Showrooms</h2>
+
+          <div className="rr">
+            {d.showrooms.map((s, k) => (
+              <div key={k} className="showroom-item">
+                <b>
+                  <Pin /> {s.name}
+                </b>
+
+                <span>{s.note}</span>
+
+                <a
+                  href={s.map}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="floating-view-map"
+                  aria-label={`View ${s.name} on Google Maps`}
+                  title="View on Google Maps"
+                >
+                  <Pin />
+                </a>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* CUSTOMER VOICES */}
+
+        <Reveal className="tv from-r" delay={150}>
+          <h3 className="serif">Customer Voices</h3>
+
+          <div className="tview">
             <div
-              className="btrack"
-              style={{
-                transform: `translateX(-${bi * 14.2857}%)`
-              }}
+              className={'ttrack' + (tna ? ' noanim' : '')}
+              style={{ '--i': tp }}
             >
-              {[...d.brands, ...d.brands].map((b, k) => (
-                <div className="brand" key={k}>
-                  <Img src={b.logo} alt={b.name} />
-                </div>
-              ))}
-            </div>
-          </div>
+              {[...d.testimonials, ...d.testimonials].map(
+                (t, k) => (
+                  <figure key={k}>
+                    <div className="tcard">
+                      <blockquote>
+                        “{t.q}”
+                      </blockquote>
 
-          <button
-            aria-label="Next"
-            className="barr"
-            onClick={() => bgo(1)}
-          >
-            ›
-          </button>
-        </section>
-
-        {/* WHY CHOOSE UNITY TILES */}
-
-        <section className="why">
-          <Reveal className="wh">
-            <h2 className="serif">
-              Why Choose
-              <br />
-              Unity Tiles?
-            </h2>
-
-            <i className="bar" />
-          </Reveal>
-
-          {d.why.map((w, k) => (
-            <Reveal key={k} delay={k * 120} className="wi">
-              <span className="wc">
-                {WI[k % WI.length]}
-              </span>
-
-              <div>
-                <b>{w.t}</b>
-                <span>{w.s}</span>
-              </div>
-            </Reveal>
-          ))}
-        </section>
-
-        {/* SHOWROOMS AND CUSTOMER VOICES */}
-
-        <section id="contact" className="voices">
-
-          {/* SHOWROOMS */}
-
-          <Reveal className="rooms from-l">
-            <h2 className="serif">Our Showrooms</h2>
-
-            <div className="rr">
-              {d.showrooms.map((s, k) => (
-                <div key={k} className="showroom-item">
-                  <b>
-                    <Pin /> {s.name}
-                  </b>
-
-                  <span>{s.note}</span>
-
-                  <a
-                    href={s.map}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="floating-view-map"
-                    aria-label={`View ${s.name} on Google Maps`}
-                    title="View on Google Maps"
-                  >
-                    <Pin />
-                  </a>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-
-          {/* CUSTOMER VOICES */}
-
-          <Reveal className="tv from-r" delay={150}>
-            <h3 className="serif">Customer Voices</h3>
-
-            <div className="tview">
-              <div
-                className={'ttrack' + (tna ? ' noanim' : '')}
-                style={{ '--i': tp }}
-              >
-                {[...d.testimonials, ...d.testimonials].map(
-                  (t, k) => (
-                    <figure key={k}>
-                      <div className="tcard">
-                        <blockquote>
-                          “{t.q}”
-                        </blockquote>
-
-                        <div className="stars">
-                          ★★★★★
-                        </div>
-
-                        <figcaption>{t.by}</figcaption>
+                      <div className="stars">
+                        ★★★★★
                       </div>
-                    </figure>
-                  )
-                )}
-              </div>
+
+                      <figcaption>{t.by}</figcaption>
+                    </div>
+                  </figure>
+                )
+              )}
             </div>
-
-            {tn > 1 && (
-              <>
-                <button
-                  className="tarr tl"
-                  aria-label="Previous review"
-                  style={{
-                    opacity: tp > 0 ? 1 : 0,
-                    pointerEvents: tp > 0 ? 'auto' : 'none'
-                  }}
-                  onClick={() =>
-                    setTp((p) => Math.max(p - 1, 0))
-                  }
-                >
-                  ‹
-                </button>
-
-                <button
-                  className="tarr tr"
-                  aria-label="Next review"
-                  onClick={() => setTp((p) => p + 1)}
-                >
-                  ›
-                </button>
-              </>
-            )}
-          </Reveal>
-        </section>
-
-        {/* PROJECTS */}
-
-        <section id="projects" className="proj">
-          <Reveal className="pbgw from-l">
-            <Img
-              src={d.projects.bg}
-              alt=""
-              className="pbg"
-            />
-          </Reveal>
-
-          <Reveal className="ptext" delay={200}>
-            <p className="eyebrow">GET INSPIRED</p>
-
-            <h3 className="serif">
-              Project Ideas &
-              <br />
-              Tile Inspirations
-            </h3>
-
-            <p>
-              Explore real spaces, tile combinations and
-              bathroom ideas for your next project.
-            </p>
-          </Reveal>
-
-          <div className="pimgs">
-            {d.projects.images.map((s, k) => (
-              <Reveal
-                key={k}
-                delay={300 + k * 150}
-                className="pi from-r"
-              >
-                <Img src={s} alt="Project" />
-              </Reveal>
-            ))}
           </div>
-        </section>
 
-        {/* FAQ AND CTA */}
-
-        <section className="faqcta">
-          <Reveal className="faq">
-            <h3 className="serif">
-              Frequently Asked Questions
-            </h3>
-
-            {d.faqs.map((f, k) => (
-              <div
-                key={k}
-                className={'fq ' + (faq === k ? 'open' : '')}
+          {tn > 1 && (
+            <>
+              <button
+                className="tarr tl"
+                aria-label="Previous review"
+                style={{
+                  opacity: tp > 0 ? 1 : 0,
+                  pointerEvents: tp > 0 ? 'auto' : 'none'
+                }}
+                onClick={() =>
+                  setTp((p) => Math.max(p - 1, 0))
+                }
               >
-                <button
-                  aria-expanded={faq === k}
-                  onClick={() =>
-                    setFaq(faq === k ? -1 : k)
-                  }
-                >
-                  {f.q}
-                  <span>+</span>
-                </button>
-
-                <div className="fa">
-                  <p>{f.a}</p>
-                </div>
-              </div>
-            ))}
-          </Reveal>
-
-          <Reveal className="cta">
-            <h2 className="serif">
-              Let’s Plan Your Space
-            </h2>
-
-            <p>
-              Visit our showroom or get expert guidance for
-              your home, project or bulk requirement.
-            </p>
-
-            <div className="btns">
-              <a
-                className="btn maroon sm"
-                href={'tel:' + d.tel}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden>
-                  <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" />
-                </svg>
-                Call Now
-              </a>
+                ‹
+              </button>
 
               <button
-                className="btn ghost sm"
-                onClick={() => setEnq(true)}
+                className="tarr tr"
+                aria-label="Next review"
+                onClick={() => setTp((p) => p + 1)}
               >
-                <svg viewBox="0 0 24 24" aria-hidden>
-                  <path d="M4 20l1.4-4.2A8 8 0 1112 20a8 8 0 01-3.8-1z" />
-                </svg>
-                WhatsApp Enquiry
+                ›
               </button>
-            </div>
-          </Reveal>
-        </section>
+            </>
+          )}
+        </Reveal>
+      </section>
 
-      </main>
+      {/* PROJECTS */}
+
+      <section id="projects" className="proj">
+        <Reveal className="pbgw from-l">
+          <Img
+            src={d.projects.bg}
+            alt=""
+            className="pbg"
+          />
+        </Reveal>
+
+        <Reveal className="ptext" delay={200}>
+          <p className="eyebrow">GET INSPIRED</p>
+
+          <h3 className="serif">
+            Project Ideas &
+            <br />
+            Tile Inspirations
+          </h3>
+
+          <p>
+            Explore real spaces, tile combinations and
+            bathroom ideas for your next project.
+          </p>
+        </Reveal>
+
+        <div className="pimgs">
+          {d.projects.images.map((s, k) => (
+            <Reveal
+              key={k}
+              delay={300 + k * 150}
+              className="pi from-r"
+            >
+              <Img src={s} alt="Project" />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ AND CTA */}
+
+      <section className="faqcta">
+        <Reveal className="faq">
+          <h3 className="serif">
+            Frequently Asked Questions
+          </h3>
+
+          {d.faqs.map((f, k) => (
+            <div
+              key={k}
+              className={'fq ' + (faq === k ? 'open' : '')}
+            >
+              <button
+                aria-expanded={faq === k}
+                onClick={() =>
+                  setFaq(faq === k ? -1 : k)
+                }
+              >
+                {f.q}
+                <span>+</span>
+              </button>
+
+              <div className="fa">
+                <p>{f.a}</p>
+              </div>
+            </div>
+          ))}
+        </Reveal>
+
+        <Reveal className="cta">
+          <h2 className="serif">
+            Let’s Plan Your Space
+          </h2>
+
+          <p>
+            Visit our showroom or get expert guidance for
+            your home, project or bulk requirement.
+          </p>
+
+          <div className="btns">
+            <a
+              className="btn maroon sm"
+              href={'tel:' + d.tel}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden>
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" />
+              </svg>
+              Call Now
+            </a>
+
+            <button
+              className="btn ghost sm"
+              onClick={() => setEnq(true)}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden>
+                <path d="M4 20l1.4-4.2A8 8 0 1112 20a8 8 0 01-3.8-1z" />
+              </svg>
+              WhatsApp Enquiry
+            </button>
+          </div>
+        </Reveal>
+      </section>
 
       {/* FOOTER */}
 
