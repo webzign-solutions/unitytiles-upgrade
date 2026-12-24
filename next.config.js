@@ -2,6 +2,21 @@
 module.exports = {
   reactStrictMode: true,
 
+  async redirects() {
+    return [
+      {
+        source: '/contact/kodakara',
+        destination: '/locations/thrissur',
+        permanent: true,
+      },
+      {
+        source: '/contact/erimayur',
+        destination: '/locations/palakkad',
+        permanent: true,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {
